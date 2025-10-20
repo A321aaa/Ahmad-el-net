@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - Ahmad el net</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --accent: #475569;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --text: #0f172a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .admin-header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        .admin-header h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+        }
+
+        .data-table thead {
+            background: var(--primary);
+            color: white;
+        }
+
+        .data-table th {
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--light);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-warning {
+            background: #fed7aa;
+            color: #92400e;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+
+        footer {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            color: #64748b;
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .data-table {
+                font-size: 12px;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Ahmad el net</a>
+                <div class="nav">
+                    <a href="index.html" class="btn btn-secondary">الرئيسية</a>
+                    <button class="btn btn-danger" onclick="logout()">تسجيل الخروج</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="admin-header">
+            <h1>لوحة تحكم الإدارة</h1>
+            <p>إدارة المستخدمين والاستمارات</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('users')">المستخدمون</button>
+            <button class="tab-btn" onclick="switchTab('forms')">الاستمارات</button>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users" class="tab-content active">
+            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.07);">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">المستخدمون</h2>
+                <table class="data-table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>عدد الاستمارات</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersBody">
+                        <tr>
+                            <td colspan="4" class="empty-state">لا يوجد مستخدمون</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Forms Tab -->
+        <div id="forms" class="tab-content">
+            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.07);">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">الاستمارات</h2>
+                <table class="data-table" id="formsTable">
+                    <thead>
+                        <tr>
+                            <th>اسم المركز</th>
+                            <th>نوع التطبيق</th>
+                            <th>اسم الشخص</th>
+                            <th>الـ ID</th>
+                            <th>تاريخ الانتهاء</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="formsBody">
+                        <tr>
+                            <td colspan="6" class="empty-state">لا توجد استمارات</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Ahmad el net - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        const ADMIN_EMAIL = 'ahmad-admin-pro@gmail.com';
+        const ADMIN_PASSWORD = 'admin77ahmad55pro';
+
+        function initAdmin() {
+            const adminSession = localStorage.getItem('adminSession');
+            if (!adminSession) {
+                const email = prompt('البريد الإلكتروني للإدارة:');
+                const password = prompt('كلمة المرور:');
+
+                if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                    localStorage.setItem('adminSession', JSON.stringify({ email, timestamp: Date.now() }));
+                    loadData();
+                } else {
+                    alert('بيانات الإدارة غير صحيحة');
+                    location.href = 'index.html';
+                }
+            } else {
+                loadData();
+            }
+        }
+
+        function loadData() {
+            loadUsers();
+            loadForms();
+        }
+
+        function loadUsers() {
+            const usersBody = document.getElementById('usersBody');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+            if (users.length === 0) {
+                usersBody.innerHTML = '<tr><td colspan="4" class="empty-state">لا يوجد مستخدمون</td></tr>';
+                return;
+            }
+
+            usersBody.innerHTML = users.map((user, index) => {
+                const forms = JSON.parse(localStorage.getItem('forms') || '[]');
+                const userForms = forms.filter(f => f.userId === user.id).length;
+
+                return `
+                    <tr>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${userForms}</td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" onclick="deleteUser(${index})">حذف</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function loadForms() {
+            const formsBody = document.getElementById('formsBody');
+            const forms = JSON.parse(localStorage.getItem('forms') || '[]');
+
+            if (forms.length === 0) {
+                formsBody.innerHTML = '<tr><td colspan="6" class="empty-state">لا توجد استمارات</td></tr>';
+                return;
+            }
+
+            formsBody.innerHTML = forms.map((form, index) => {
+                const expiryDate = new Date(form.expiryDate);
+                const today = new Date();
+                const diffDays = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+
+                let statusBadge = '';
+                if (diffDays <= 1 && diffDays >= 0) {
+                    statusBadge = '<span class="badge badge-warning">ينتهي غداً</span>';
+                }
+
+                return `
+                    <tr>
+                        <td>${form.centerName}</td>
+                        <td>${form.appType}</td>
+                        <td>${form.personName}</td>
+                        <td>${form.pasteId}</td>
+                        <td>${expiryDate.toLocaleDateString('ar-SA')} ${statusBadge}</td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" onclick="deleteForm(${index})">حذف</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function deleteUser(index) {
+            if (confirm('هل أنت متأكد من حذف هذا المستخدم؟')) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                users.splice(index, 1);
+                localStorage.setItem('users', JSON.stringify(users));
+                loadData();
+            }
+        }
+
+        function deleteForm(index) {
+            if (confirm('هل أنت متأكد من حذف هذه الاستمارة؟')) {
+                const forms = JSON.parse(localStorage.getItem('forms') || '[]');
+                forms.splice(index, 1);
+                localStorage.setItem('forms', JSON.stringify(forms));
+                loadData();
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('adminSession');
+            location.href = 'index.html';
+        }
+
+        window.addEventListener('load', initAdmin);
+    </script>
+</body>
+</html>
